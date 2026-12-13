@@ -1,0 +1,3 @@
+# The console needs LF line endings, even when cloned on Windows.
+* text=auto eol=lf
+*.png binary

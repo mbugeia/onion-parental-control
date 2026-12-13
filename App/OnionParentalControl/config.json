@@ -1,0 +1,7 @@
+{
+  "label": "Parental control",
+  "icon": "../../Icons/Default/app/clock.png",
+  "iconsel": "",
+  "launch": "launch.sh",
+  "description": "Bedtime and play time limit"
+}

@@ -1,0 +1,32 @@
+name: Bug report
+description: Something does not work on your console
+labels: [bug]
+body:
+  - type: dropdown
+    id: console
+    attributes:
+      label: Console
+      options: [Miyoo Mini, Miyoo Mini V4, Miyoo Mini Plus, Other]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Of Onion and of this app
+      placeholder: Onion 4.3.1, Parental control 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened, and what did you expect?
+      description: Name the game and the emulator if a game was running.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Content of `.tmp_update/logs/onion-parental-control.log` on the SD card
+      render: text

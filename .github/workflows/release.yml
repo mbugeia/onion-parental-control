@@ -1,0 +1,26 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+  draft:
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag matches pyproject.toml
+        run: grep -qxF "version = \"${GITHUB_REF_NAME#v}\"" pyproject.toml
+      - name: Build the zip, to be unzipped at the root of the SD card
+        run: |
+          git archive --format=zip -o "OnionParentalControl-$GITHUB_REF_NAME.zip" \
+            --prefix=App/OnionParentalControl/ --add-file=LICENSE --prefix= HEAD App
+      - name: Prepare a draft release
+        run: gh release create "$GITHUB_REF_NAME" --draft --verify-tag --generate-notes OnionParentalControl-*.zip
+        env:
+          GH_TOKEN: ${{ github.token }}

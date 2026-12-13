@@ -1,0 +1,25 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pytest pygame-ce
+      - run: pytest -q
+      - name: Shell scripts
+        run: shellcheck -S warning App/OnionParentalControl/*.sh tests/console/*.sh
+      - name: The app loads on Python 2.7 (without pygame)
+        run: |
+          docker run --rm -v "$PWD/App/OnionParentalControl:/app:ro" -w /tmp python:2.7-slim sh -ec '
+            cp -r /app app && cd app && python -m compileall -q parental
+            python -c "import parental.menus, parental.monitor, parental.retroarch, parental.system"'

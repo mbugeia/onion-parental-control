@@ -1,0 +1,16 @@
+[project]
+name = "onion-parental-control"
+version = "0.1.0"
+description = "Bedtime and daily play time limit for Onion OS (Miyoo Mini / Mini+)"
+license = "GPL-3.0-only"
+requires-python = ">=3.9"
+
+[dependency-groups]
+dev = ["pytest", "pygame-ce"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["App/OnionParentalControl"]
+testpaths = ["tests"]
